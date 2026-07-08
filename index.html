@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="College Candidate Placement and Management Portal. Complete analytics dashboard, registration, records tracking, and reports.">
+  <title>Candidate Placement Management Portal</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN for interactive graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Interactive Glowing Background -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- VIEW 1: ADMIN LOGIN SCREEN (Appears on load if not logged in) -->
+  <div class="login-wrapper active" id="view-login">
+    <div class="card glass login-card">
+      <div class="logo justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        <span>PLACEMAP<strong>PORTAL</strong></span>
+      </div>
+      <h2>Placement Officer Login</h2>
+      <p class="login-subtitle">Authenticate to access analytics dashboard, registration, reports, and database records.</p>
+      
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <div class="input-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="login-username" placeholder="Enter username" required autocomplete="off">
+          </div>
+          <div class="error-msg" id="err-login-username">Please enter username.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="login-password" placeholder="Enter password" required>
+          </div>
+          <div class="error-msg" id="err-login-password">Please enter password.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">
+          <span>Authenticate Login</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <div class="login-hints">
+        <p>🔑 <strong>College Project Demo Credentials:</strong></p>
+        <p>Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>admin123</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: PORTAL LAYOUT (Unlocked upon authentication) -->
+  <div class="portal-container" id="view-portal">
+    <!-- Collapsible Sidebar Navigation -->
+    <aside class="sidebar glass" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+          <span>PLACEMAP<strong>PORTAL</strong></span>
+        </div>
+        <button class="btn-sidebar-toggle" id="btn-sidebar-toggle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-target="section-dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-target="section-search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search Portal</span>
+        </button>
+        <button class="nav-item" data-target="section-register">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+          <span>Register Candidate</span>
+        </button>
+        <button class="nav-item" data-target="section-manage">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Manage Candidates</span>
+        </button>
+        <button class="nav-item" data-target="section-reports">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Report Center</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-summary">
+          <div class="avatar-mini">AP</div>
+          <div class="profile-details-mini">
+            <span class="profile-name-mini">Admin Panel</span>
+            <span class="profile-role-mini">Placement Officer</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-block btn-logout" id="btn-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Content Workspace -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="content-header">
+        <div class="header-left">
+          <button class="btn-sidebar-hamburger" id="btn-hamburger">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <div class="date-display" id="date-display">Wednesday, July 8, 2026</div>
+        </div>
+      </header>
+
+      <!-- VIEW SECTION CONTAINER -->
+      <div class="sections-wrapper">
+        
+        <!-- SECTION 1: DASHBOARD -->
+        <section id="section-dashboard" class="section-view active">
+          <div class="kpi-grid">
+            <div class="card glass kpi-card cyan-glow">
+              <div class="kpi-icon-box cyan-theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-title">Total Candidates</span>
+                <h3 class="kpi-value" id="kpi-total">0</h3>
+              </div>
+            </div>
+
+            <div class="card glass kpi-card green-glow">
+              <div class="kpi-icon-box green-theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-title">Placed Students</span>
+                <h3 class="kpi-value" id="kpi-placed">0</h3>
+              </div>
+            </div>
+
+            <div class="card glass kpi-card orange-glow">
+              <div class="kpi-icon-box orange-theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-title">In-Process Status</span>
+                <h3 class="kpi-value" id="kpi-process">0</h3>
+              </div>
+            </div>
+
+            <div class="card glass kpi-card pink-glow">
+              <div class="kpi-icon-box pink-theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-title">Unplaced Students</span>
+                <h3 class="kpi-value" id="kpi-unplaced">0</h3>
+              </div>
+            </div>
+
+            <div class="card glass kpi-card purple-glow">
+              <div class="kpi-icon-box purple-theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-title">Average CGPA</span>
+                <h3 class="kpi-value" id="kpi-avg-cgpa">0.00</h3>
+              </div>
+            </div>
+
+            <div class="card glass kpi-card blue-glow">
+              <div class="kpi-icon-box blue-theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-title">Placement Rate</span>
+                <h3 class="kpi-value" id="kpi-rate">0.0%</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Layout Grid -->
+          <div class="charts-layout">
+            <div class="card glass chart-card">
+              <h3>Placement Status by Department</h3>
+              <div class="chart-container">
+                <canvas id="chart-department-status"></canvas>
+              </div>
+            </div>
+
+            <div class="card glass chart-card">
+              <h3>Overall Placement Ratio</h3>
+              <div class="chart-container flex justify-center">
+                <canvas id="chart-placement-ratio"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SEARCH PORTAL -->
+        <section id="section-search" class="section-view">
+          <div class="card glass filter-card">
+            <h3>Advanced Search Filters</h3>
+            <form id="form-search-filter">
+              <div class="filter-grid">
+                <div class="form-group">
+                  <label for="filter-query">Search Name / ID / Skills</label>
+                  <div class="input-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="filter-query" placeholder="Type candidate name, ID, or skill..." autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-dept">Department</label>
+                  <select id="filter-dept" class="styled-select">
+                    <option value="">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & Communication">Electronics & Communication</option>
+                    <option value="Electrical & Electronics">Electrical & Electronics</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-status">Placement Status</label>
+                  <select id="filter-status" class="styled-select">
+                    <option value="">All Statuses</option>
+                    <option value="Placed">Placed</option>
+                    <option value="Unplaced">Unplaced</option>
+                    <option value="In-Process">In-Process</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="filter-min-cgpa">Min CGPA Threshold</label>
+                  <div class="input-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                    <input type="number" id="filter-min-cgpa" placeholder="e.g. 8.00" min="0" max="10" step="0.1">
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-1 mt-1">
+                <button type="button" class="btn btn-secondary" id="btn-search-reset">Reset Filters</button>
+                <button type="submit" class="btn btn-primary">Apply Queries</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Search Results Header -->
+          <div class="results-header">
+            <h4>Matching Candidates (<span id="search-results-count">0</span>)</h4>
+          </div>
+
+          <!-- Candidates Result Grid -->
+          <div class="candidates-cards-grid" id="search-results-grid">
+            <!-- Dynamic profile cards injected here -->
+          </div>
+        </section>
+
+        <!-- SECTION 3: REGISTER CANDIDATE -->
+        <section id="section-register" class="section-view">
+          <div class="card glass form-container-card">
+            <div class="form-header">
+              <h2>New Candidate Registration</h2>
+              <p>Enter the candidate details. Required fields are marked with an asterisk (*).</p>
+            </div>
+            
+            <form id="form-register-candidate" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="reg-id">Candidate Register ID *</label>
+                  <input type="text" id="reg-id" placeholder="e.g. CAD2026004" required autocomplete="off">
+                  <div class="error-msg" id="err-reg-id">Unique Candidate ID is required.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-name">Full Name *</label>
+                  <input type="text" id="reg-name" placeholder="Full legal name" required autocomplete="off">
+                  <div class="error-msg" id="err-reg-name">Candidate name is required.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-email">Email Address *</label>
+                  <input type="email" id="reg-email" placeholder="name@college.edu" required autocomplete="off">
+                  <div class="error-msg" id="err-reg-email">Valid email address is required.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-phone">Phone Number *</label>
+                  <input type="tel" id="reg-phone" placeholder="e.g. 9876543210" required autocomplete="off">
+                  <div class="error-msg" id="err-reg-phone">Valid 10-digit phone number is required.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-dept">Department / Major *</label>
+                  <select id="reg-dept" class="styled-select" required>
+                    <option value="">Select Department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & Communication">Electronics & Communication</option>
+                    <option value="Electrical & Electronics">Electrical & Electronics</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                  </select>
+                  <div class="error-msg" id="err-reg-dept">Please select a department.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-cgpa">Cumulative CGPA (0.00 - 10.00) *</label>
+                  <input type="number" id="reg-cgpa" placeholder="e.g. 8.50" min="0" max="10" step="0.01" required>
+                  <div class="error-msg" id="err-reg-cgpa">CGPA must be between 0.00 and 10.00.</div>
+                </div>
+
+                <div class="form-group col-span-2">
+                  <label for="reg-skills">Technical Skills *</label>
+                  <input type="text" id="reg-skills" placeholder="e.g. Python, SQL, React, AWS (comma separated)" required autocomplete="off">
+                  <div class="error-msg" id="err-reg-skills">Please enter candidate skills.</div>
+                </div>
+
+                <div class="form-group col-span-2">
+                  <label for="reg-resume">Resume URL Link</label>
+                  <input type="url" id="reg-resume" placeholder="e.g. https://drive.google.com/file/... or LinkedIn URL" autocomplete="off">
+                  <div class="error-msg" id="err-reg-resume">Please provide a valid web URL link.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-status">Placement Status *</label>
+                  <select id="reg-status" class="styled-select" required>
+                    <option value="Unplaced">Unplaced</option>
+                    <option value="In-Process">In-Process</option>
+                    <option value="Placed">Placed</option>
+                  </select>
+                  <div class="error-msg" id="err-reg-status">Placement status is required.</div>
+                </div>
+              </div>
+
+              <div class="form-actions mt-2 border-top">
+                <button type="button" class="btn btn-secondary" id="btn-register-reset">Reset Fields</button>
+                <button type="submit" class="btn btn-primary" id="btn-register-submit">Register Candidate</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- SECTION 4: CANDIDATE MANAGEMENT -->
+        <section id="section-manage" class="section-view">
+          <div class="card glass table-card">
+            <div class="table-header-controls">
+              <h3>Database Records Registry</h3>
+              <div class="table-search-box">
+                <input type="text" id="manage-table-search" placeholder="Quick name search...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="table-candidates">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="candidateId">ID <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="fullName">Full Name <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="department">Department <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="cgpa">CGPA <span class="sort-icon">⇅</span></th>
+                    <th>Skills</th>
+                    <th class="sortable" data-sort="placementStatus">Placement Status <span class="sort-icon">⇅</span></th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="manage-table-body">
+                  <!-- Data rows injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer-controls">
+              <span class="table-showing-text">Showing <span id="table-count-showing">0</span> of <span id="table-count-total">0</span> students</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: REPORT CENTER -->
+        <section id="section-reports" class="section-view">
+          <div class="card glass filter-card">
+            <h3>Report Query Generator</h3>
+            <form id="form-report-filter">
+              <div class="filter-grid">
+                <div class="form-group">
+                  <label for="report-dept">Department</label>
+                  <select id="report-dept" class="styled-select">
+                    <option value="">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & Communication">Electronics & Communication</option>
+                    <option value="Electrical & Electronics">Electrical & Electronics</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="report-status">Placement Status</label>
+                  <select id="report-status" class="styled-select">
+                    <option value="">All Statuses</option>
+                    <option value="Placed">Placed</option>
+                    <option value="Unplaced">Unplaced</option>
+                    <option value="In-Process">In-Process</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="report-min-cgpa">Minimum CGPA</label>
+                  <input type="number" id="report-min-cgpa" placeholder="e.g. 7.50" min="0" max="10" step="0.1">
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-1 mt-1">
+                <button type="submit" class="btn btn-primary">Compile Report</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Report Compilation Output Box -->
+          <div class="report-output-box" id="report-output-container" style="display: none;">
+            <div class="card glass report-document-card">
+              <!-- Document Header (Visible in print/preview) -->
+              <div class="report-doc-header">
+                <div class="report-doc-title">
+                  <h2>CAMPUS PLACEMENT PERFORMANCE REPORT</h2>
+                  <p id="report-doc-date">Generated on: Wednesday, July 8, 2026</p>
+                </div>
+                <div class="report-doc-metadata">
+                  <div><strong>Department Scope:</strong> <span id="report-doc-meta-dept">All Departments</span></div>
+                  <div><strong>Placement Criteria:</strong> <span id="report-doc-meta-status">All Students</span></div>
+                </div>
+              </div>
+
+              <!-- Metrics Mini Bar -->
+              <div class="report-doc-metrics">
+                <div class="report-metric-tile">
+                  <span class="tile-label">Records Found</span>
+                  <strong class="tile-value" id="report-tile-found">0</strong>
+                </div>
+                <div class="report-metric-tile">
+                  <span class="tile-label">Placed Count</span>
+                  <strong class="tile-value green-text" id="report-tile-placed">0</strong>
+                </div>
+                <div class="report-metric-tile">
+                  <span class="tile-label">Average CGPA</span>
+                  <strong class="tile-value" id="report-tile-cgpa">0.00</strong>
+                </div>
+                <div class="report-metric-tile">
+                  <span class="tile-label">Placement Rate</span>
+                  <strong class="tile-value blue-text" id="report-tile-rate">0.0%</strong>
+                </div>
+              </div>
+
+              <!-- Report Table -->
+              <div class="table-responsive mt-2">
+                <table class="report-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Candidate Name</th>
+                      <th>Email ID</th>
+                      <th>Phone</th>
+                      <th>Department</th>
+                      <th>CGPA</th>
+                      <th>Placement Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-table-body">
+                    <!-- Dynamic compiled rows go here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Print / Export Buttons -->
+            <div class="flex justify-end gap-1 mt-2">
+              <button class="btn btn-secondary" id="btn-report-csv">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export CSV Spreadsheet</span>
+              </button>
+              <button class="btn btn-primary" id="btn-report-print">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Print Official Document</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION ENGINE -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- MODAL DIALOGS -->
+
+  <!-- MODAL: VIEW DETAILS MODAL -->
+  <div class="modal-overlay" id="modal-view-details">
+    <div class="modal-container glass">
+      <div class="modal-header">
+        <h2>Candidate Details Profile</h2>
+        <button class="btn-close" onclick="closeDetailsModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-header">
+          <div class="avatar-ring">
+            <div class="avatar-fallback" id="modal-detail-avatar">AP</div>
+          </div>
+          <div class="profile-title-block">
+            <span class="badge" id="modal-detail-badge">Placed</span>
+            <h2 id="modal-detail-name">Candidate Name</h2>
+            <div class="reg-number-chip">
+              <span>CANDIDATE ID:</span>
+              <strong id="modal-detail-id">CAD2026000</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-icon-box college-theme">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <div class="detail-text">
+              <span class="detail-label">Department</span>
+              <span class="detail-value" id="modal-detail-dept">Computer Science</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon-box dob-theme">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="detail-text">
+              <span class="detail-label">Email ID</span>
+              <span class="detail-value" id="modal-detail-email">candidate@vsb.edu</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon-box place-theme">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 9.24v3.01z"/></svg>
+            </div>
+            <div class="detail-text">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value" id="modal-detail-phone">9876543210</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon-box parent-theme">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <div class="detail-text">
+              <span class="detail-label">CGPA Academic</span>
+              <span class="detail-value" id="modal-detail-cgpa">9.25 / 10.00</span>
+            </div>
+          </div>
+
+          <div class="detail-item full-width">
+            <div class="detail-icon-box" style="background: rgba(121, 40, 202, 0.1); color: var(--accent-purple);">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+            </div>
+            <div class="detail-text">
+              <span class="detail-label">Skills Stack</span>
+              <span class="detail-value" id="modal-detail-skills">React, Node, SQL</span>
+            </div>
+          </div>
+
+          <div class="detail-item full-width">
+            <div class="detail-icon-box" style="background: rgba(255, 0, 128, 0.1); color: var(--accent-pink);">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="detail-text">
+              <span class="detail-label">Resume Link</span>
+              <span class="detail-value">
+                <a href="#" target="_blank" id="modal-detail-resume" class="btn-text">Open Digital Resume</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeDetailsModal()">Close Sheet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT CANDIDATE MODAL -->
+  <div class="modal-overlay" id="modal-edit-candidate">
+    <div class="modal-container glass">
+      <div class="modal-header">
+        <h2>Edit Candidate Record</h2>
+        <button class="btn-close" onclick="closeEditModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-edit-candidate" novalidate>
+          <input type="hidden" id="edit-original-index">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="edit-id">Candidate ID (Non-Editable)</label>
+              <input type="text" id="edit-id" readonly disabled class="read-only-input">
+            </div>
+
+            <div class="form-group">
+              <label for="edit-name">Full Name *</label>
+              <input type="text" id="edit-name" required autocomplete="off">
+              <div class="error-msg" id="err-edit-name">Name is required.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-email">Email Address *</label>
+              <input type="email" id="edit-email" required autocomplete="off">
+              <div class="error-msg" id="err-edit-email">Valid email is required.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-phone">Phone Number *</label>
+              <input type="tel" id="edit-phone" required autocomplete="off">
+              <div class="error-msg" id="err-edit-phone">Valid 10-digit phone number is required.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-dept">Department *</label>
+              <select id="edit-dept" class="styled-select" required>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics & Communication">Electronics & Communication</option>
+                <option value="Electrical & Electronics">Electrical & Electronics</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="MCA">MCA</option>
+                <option value="MBA">MBA</option>
+              </select>
+              <div class="error-msg" id="err-edit-dept">Department is required.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-cgpa">Cumulative CGPA *</label>
+              <input type="number" id="edit-cgpa" min="0" max="10" step="0.01" required>
+              <div class="error-msg" id="err-edit-cgpa">CGPA must be between 0.00 and 10.00.</div>
+            </div>
+
+            <div class="form-group col-span-2">
+              <label for="edit-skills">Technical Skills *</label>
+              <input type="text" id="edit-skills" required autocomplete="off">
+              <div class="error-msg" id="err-edit-skills">Skills are required.</div>
+            </div>
+
+            <div class="form-group col-span-2">
+              <label for="edit-resume">Resume URL Link</label>
+              <input type="url" id="edit-resume" autocomplete="off">
+              <div class="error-msg" id="err-edit-resume">Please enter a valid URL.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-status">Placement Status *</label>
+              <select id="edit-status" class="styled-select" required>
+                <option value="Unplaced">Unplaced</option>
+                <option value="In-Process">In-Process</option>
+                <option value="Placed">Placed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="modal-delete-confirm">
+    <div class="modal-container glass max-w-sm">
+      <div class="modal-header">
+        <h2>Delete Candidate Record</h2>
+      </div>
+      <div class="modal-body text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon-svg pink-text"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p class="mt-1">Are you sure you want to permanently delete <strong id="delete-student-name">Student Name</strong> from the placement records registry?</p>
+        <p class="text-muted text-sm mt-0-5">This action is irreversible and the student information will be erased.</p>
+        <input type="hidden" id="delete-student-id">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-delete-confirm-action" id="btn-delete-confirmed">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic JS -->
+  <script src="app.js"></script>
+</body>
+</html>
